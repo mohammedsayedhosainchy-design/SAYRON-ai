@@ -1,0 +1,63 @@
+"""Stage 9: Autonomous Agent Mode package exports."""
+
+from app.modules.autonomous_agent.executor import AgentExecutionEngine
+from app.modules.autonomous_agent.planner import (
+    AgentPlanningEngine,
+    group_execution_waves,
+    validate_and_order_steps,
+)
+from app.modules.autonomous_agent.service import AutonomousAgentService
+from app.modules.autonomous_agent.types import (
+    AgentApprovalRecord,
+    AgentApprovalRequiredError,
+    AgentConflictError,
+    AgentDependencyError,
+    AgentEmergencyStopError,
+    AgentNotFoundError,
+    AgentPermissionError,
+    AgentSecurityRefusedError,
+    AgentStep,
+    AgentStepStatus,
+    AgentTask,
+    AgentTaskStatus,
+    AgentValidationError,
+    ApprovalStatus,
+    AutonomousAgentError,
+    ComplexityLevel,
+    ExecutionPlan,
+    RiskLevel,
+    StepCapability,
+    StepExecutionResult,
+    TaskPriority,
+    compute_action_fingerprint,
+)
+
+__all__ = [
+    "AgentApprovalRecord",
+    "AgentApprovalRequiredError",
+    "AgentConflictError",
+    "AgentDependencyError",
+    "AgentEmergencyStopError",
+    "AgentExecutionEngine",
+    "AgentNotFoundError",
+    "AgentPermissionError",
+    "AgentPlanningEngine",
+    "AgentSecurityRefusedError",
+    "AgentStep",
+    "AgentStepStatus",
+    "AgentTask",
+    "AgentTaskStatus",
+    "AgentValidationError",
+    "ApprovalStatus",
+    "AutonomousAgentError",
+    "AutonomousAgentService",
+    "ComplexityLevel",
+    "ExecutionPlan",
+    "RiskLevel",
+    "StepCapability",
+    "StepExecutionResult",
+    "TaskPriority",
+    "compute_action_fingerprint",
+    "group_execution_waves",
+    "validate_and_order_steps",
+]

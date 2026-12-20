@@ -1,0 +1,27 @@
+{
+  "contractVersion": "1.0.0",
+  "stage": 1,
+  "baseUrlDefault": "http://127.0.0.1:8000",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "purpose": "Backend service health and live SQLite connection check"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system",
+      "purpose": "Non-sensitive host runtime diagnostics"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/modules",
+      "purpose": "Truthful status list for all 18 planned SAYRON modules"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/events",
+      "purpose": "Recent persisted lifecycle events from SQLite"
+    }
+  ]
+}

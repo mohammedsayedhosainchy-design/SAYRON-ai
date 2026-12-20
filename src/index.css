@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    /* SAYRON Deep Emerald Green + Soft White (Light Theme) */
+    --bg-app: #f8faf9;
+    --bg-sidebar: #f2f7f4;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f2f6f4;
+    --bg-surface-hover: #ebf3ef;
+    --bg-overlay: rgba(16, 26, 23, 0.36);
+
+    --brand-primary: #087f5b;
+    --brand-primary-hover: #06694b;
+    --brand-primary-active: #05583f;
+    --brand-accent: #0b9b70;
+    --brand-soft: #e6f4ef;
+    --brand-soft-hover: #d5ece3;
+    --brand-soft-text: #087f5b;
+    --brand-focus: rgba(8, 127, 91, 0.32);
+
+    --text-primary: #202a26;
+    --text-secondary: #51605a;
+    --text-muted: #84918b;
+    --text-on-brand: #ffffff;
+
+    --border-default: #e1eae5;
+    --border-strong: #c8d7cf;
+
+    --scrollbar-thumb: rgba(132, 145, 139, 0.42);
+    --scrollbar-thumb-hover: rgba(8, 127, 91, 0.45);
+    --selection-bg: rgba(11, 155, 112, 0.18);
+  }
+
+  html.dark {
+    color-scheme: dark;
+
+    /* SAYRON Premium Dark Emerald Theme */
+    --bg-app: #101a17;
+    --bg-sidebar: #14231d;
+    --bg-surface: #1b2c25;
+    --bg-surface-muted: #15241e;
+    --bg-surface-hover: #21362d;
+    --bg-overlay: rgba(6, 12, 10, 0.58);
+
+    --brand-primary: #0b9b70;
+    --brand-primary-hover: #12aa7a;
+    --brand-primary-active: #0a8a63;
+    --brand-accent: #12aa7a;
+    --brand-soft: rgba(11, 155, 112, 0.18);
+    --brand-soft-hover: rgba(18, 170, 122, 0.26);
+    --brand-soft-text: #7be0b8;
+    --brand-focus: rgba(18, 170, 122, 0.42);
+
+    --text-primary: #edf7f1;
+    --text-secondary: #a6b8ae;
+    --text-muted: #7a9185;
+    --text-on-brand: #ffffff;
+
+    --border-default: #2c4237;
+    --border-strong: #3b5749;
+
+    --scrollbar-thumb: rgba(166, 184, 174, 0.26);
+    --scrollbar-thumb-hover: rgba(18, 170, 122, 0.5);
+    --selection-bg: rgba(18, 170, 122, 0.28);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--text-primary);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-sidebar: var(--bg-sidebar);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-overlay: var(--bg-overlay);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-active: var(--brand-primary-active);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-hover: var(--brand-soft-hover);
+  --color-brand-soft-text: var(--brand-soft-text);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-on-brand: var(--text-on-brand);
+
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+}
+
+@layer components {
+  .sayron-input {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    border-radius: 0.5rem;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .sayron-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .sayron-input:focus {
+    outline: none;
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px var(--brand-focus);
+  }
+
+  .sayron-input:disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background-color: var(--brand-primary);
+    color: var(--text-on-brand);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 140ms ease, transform 100ms ease, opacity 140ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--brand-primary-hover);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    background-color: var(--brand-primary-active);
+    transform: translateY(0.5px);
+  }
+
+  .btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--brand-focus);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: var(--brand-soft);
+    color: var(--brand-soft-text);
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--brand-soft-hover);
+  }
+
+  .btn-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--brand-focus);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  .btn-outline:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--brand-focus);
+  }
+
+  .btn-outline:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+}
+
+/* Subtle emerald-tinted desktop scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}

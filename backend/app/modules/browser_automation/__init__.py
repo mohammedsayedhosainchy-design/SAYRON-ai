@@ -1,0 +1,81 @@
+"""Stage 10: Browser Automation Engine package."""
+
+from __future__ import annotations
+
+from app.modules.browser_automation.adapter import (
+    BrowserDriverInterface,
+    MockBrowserDriver,
+    PlaywrightBrowserDriver,
+    get_browser_driver,
+)
+from app.modules.browser_automation.engine import BrowserAutomationEngine
+from app.modules.browser_automation.security import (
+    classify_action_risk,
+    classify_download_risk,
+    detect_captcha_or_anti_bot,
+    ensure_allowed_url,
+    redact_secrets,
+    sanitize_extracted_web_content,
+)
+from app.modules.browser_automation.service import BrowserAutomationService
+from app.modules.browser_automation.types import (
+    BrowserActionResult,
+    BrowserActionType,
+    BrowserApprovalRecord,
+    BrowserApprovalRequiredError,
+    BrowserApprovalStatus,
+    BrowserAutomationError,
+    BrowserDownloadRecord,
+    BrowserNavigationError,
+    BrowserNotFoundError,
+    BrowserRiskLevel,
+    BrowserSecurityRefusedError,
+    BrowserSessionInfo,
+    BrowserStatus,
+    BrowserTabInfo,
+    BrowserTaskRecord,
+    BrowserTaskStatus,
+    BrowserTimeoutError,
+    DOMElementInfo,
+    FormFieldInfo,
+    FormInfo,
+    PageExtractionResult,
+    compute_action_fingerprint,
+)
+
+__all__ = [
+    "BrowserActionResult",
+    "BrowserActionType",
+    "BrowserApprovalRecord",
+    "BrowserApprovalRequiredError",
+    "BrowserApprovalStatus",
+    "BrowserAutomationEngine",
+    "BrowserAutomationError",
+    "BrowserAutomationService",
+    "BrowserDownloadRecord",
+    "BrowserDriverInterface",
+    "BrowserNavigationError",
+    "BrowserNotFoundError",
+    "BrowserRiskLevel",
+    "BrowserSecurityRefusedError",
+    "BrowserSessionInfo",
+    "BrowserStatus",
+    "BrowserTabInfo",
+    "BrowserTaskRecord",
+    "BrowserTaskStatus",
+    "BrowserTimeoutError",
+    "DOMElementInfo",
+    "FormFieldInfo",
+    "FormInfo",
+    "MockBrowserDriver",
+    "PageExtractionResult",
+    "PlaywrightBrowserDriver",
+    "classify_action_risk",
+    "classify_download_risk",
+    "compute_action_fingerprint",
+    "detect_captcha_or_anti_bot",
+    "ensure_allowed_url",
+    "get_browser_driver",
+    "redact_secrets",
+    "sanitize_extracted_web_content",
+]
